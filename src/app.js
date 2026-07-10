@@ -6,13 +6,19 @@ const postModel = require("./models/post.model");
 
 const app = express();
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://create-post-cpoejxm6d-codex-adil.vercel.app",
+];
+
 app.use(cors({
-    origin: "http://localhost:5173", // your Vite frontend
-    credentials: true,
-}));
-const cors = require("cors");
-app.use(cors({
-    origin: "*", // tighten this to your Vercel URL once you have it (step 9)
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true,
 }));
 
