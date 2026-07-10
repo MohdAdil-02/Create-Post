@@ -1,0 +1,26 @@
+{
+  "name": "create-post",
+  "version": "1.0.0",
+  "description": "Create Post API using Express, MongoDB, Multer and ImageKit",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "multer",
+    "imagekit"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@imagekit/nodejs": "^7.9.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.7.4",
+    "multer": "^2.2.0"
+  }
+}
