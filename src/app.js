@@ -10,6 +10,11 @@ app.use(cors({
     origin: "http://localhost:5173", // your Vite frontend
     credentials: true,
 }));
+const cors = require("cors");
+app.use(cors({
+    origin: "*", // tighten this to your Vercel URL once you have it (step 9)
+    credentials: true,
+}));
 
 app.use(express.json());
 
